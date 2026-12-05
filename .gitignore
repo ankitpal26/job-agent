@@ -1,0 +1,6 @@
+target/
+secrets/
+output/
+.idea/
+*.iml
+.env

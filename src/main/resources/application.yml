@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: job-agent
+  datasource:
+    url: jdbc:mysql://localhost:3306/job_agent?createDatabaseIfNotExist=true&serverTimezone=Asia/Kolkata
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  ai:
+    anthropic:
+      api-key: ${ANTHROPIC_API_KEY}
+      chat:
+        options:
+          model: ${LLM_MODEL:claude-sonnet-5-5}
+          max-tokens: 4096
+          temperature: 0.3
+
+server:
+  port: 8080
+
+agent:
+  # --- who you are ---
+  candidate:
+    name: "Your Name"
+    email: ${CANDIDATE_EMAIL:you@gmail.com}
+    phone: "+91-XXXXXXXXXX"
+    master-resume: classpath:master-resume.json
+
+  # --- Discovery ---
+  discovery:
+    queries:
+      - "java backend developer in India"
+      - "spring boot developer in Bangalore"
+      - "java microservices developer remote India"
+    date-posted: today          # all | today | 3days | week | month
+    min-match-score: 60         # below this -> SKIPPED
+    jsearch:
+      enabled: true
+      api-key: ${RAPIDAPI_KEY:}
+      host: jsearch.p.rapidapi.com
+    alert-emails:
+      enabled: true
+      # Gmail search for LinkedIn / Naukri job-alert emails you've subscribed to
+      gmail-query: "(from:jobalerts-noreply@linkedin.com OR from:naukri.com) newer_than:1d"
+
+  # --- Sending ---
+  send:
+    daily-cap: 15               # keep low to protect Gmail reputation
+    dry-run: true               # START HERE. Flip to false only once drafts look right.
+
+  # --- Follow-ups ---
+  followup:
+    first-after-days: 5
+    second-after-days: 7
+    max-followups: 2
+    close-after-days: 7         # after the last follow-up with no reply
+
+  # --- Google ---
+  google:
+    credentials-file: ${GOOGLE_CREDENTIALS:./secrets/credentials.json}
+    tokens-dir: ./secrets/tokens
+    spreadsheet-id: ${SHEET_ID:}
+    sheet-name: Jobs
+
+  output-dir: ./output          # tailored resume PDFs land here
+  # Optional: put serif-regular.ttf, serif-bold.ttf, serif-italic.ttf, serif-bolditalic.ttf here
+  # (e.g. CMU Serif TTFs) to get the exact LaTeX look. Without them the PDF uses Times.
+  resume-fonts-dir: ./fonts
+
+  # All crons run in Asia/Kolkata
+  schedule:
+    followup-check: "0 30 7 * * *"
+    discovery: "0 0 8 * * *"
+    prep: "0 30 8 * * *"
+    digest: "0 0 9 * * *"
+    sender: "0 */30 10-18 * * MON-FRI"
+    sheet-pull: "0 */15 * * * *"
+
+logging:
+  level:
+    dev.jobagent: INFO

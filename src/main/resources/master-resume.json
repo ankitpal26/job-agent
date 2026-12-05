@@ -1,0 +1,94 @@
+{
+  "_README": "Your real history, taken from your resume. You may add MORE than fits (extra bullets, skills) - the tailoring step picks what's relevant per job and can never add anything that isn't here. Every role, project and bullet needs a unique id. Skills can only come from skillGroups. 'title' is used for match scoring and email sign-offs, not printed.",
+  "name": "Ankit Pal",
+  "title": "Java Backend Developer",
+  "email": "ankitpal28090016@gmail.com",
+  "phone": "+91 8176939643",
+  "location": "Bangalore, India",
+  "linkedin": "https://www.linkedin.com/in/ankit-pal-0004101b7/",
+  "github": null,
+  "summary": "Java Backend Developer with 2+ years of experience in designing and developing scalable enterprise applications using Java, Spring Boot, Microservices, PostgreSQL, and REST APIs. Experienced in integrating SuccessFactors OData APIs, Microsoft Graph API, and AWS S3 services to automate workforce management and document processing workflows. Skilled in backend performance optimization, caching, batch processing, database tuning, and third-party system integrations. Strong contributor in Agile environments with hands-on experience delivering production-ready APIs and business-critical features.",
+  "skillGroups": [
+    { "category": "Programming Languages", "skills": ["Java", "SQL"] },
+    { "category": "Frameworks", "skills": ["Spring Boot", "Spring MVC", "Spring Security", "Hibernate", "JPA", "Spring Data JPA"] },
+    { "category": "Architecture", "skills": ["Microservices", "REST APIs"] },
+    { "category": "Databases", "skills": ["PostgreSQL", "MySQL"] },
+    { "category": "Cloud Storage", "skills": ["AWS S3"] },
+    { "category": "Integration", "skills": ["Feign Client", "SuccessFactors OData API", "Microsoft Graph API"] },
+    { "category": "Tools", "skills": ["Git", "GitHub", "Maven", "Postman", "IntelliJ IDEA"] },
+    { "category": "Other", "skills": ["Caching", "Batch Processing", "Scheduler Jobs", "Multithreading", "Agile Development"] }
+  ],
+  "experience": [
+    {
+      "id": "ase",
+      "company": "Altimetrik India Pvt Ltd",
+      "title": "Associate Software Engineer",
+      "start": "Jul 2024",
+      "end": "Present",
+      "location": "Bangalore",
+      "bullets": [
+        { "id": "ase-1", "text": "Developed and maintained production-grade REST APIs using Java and Spring Boot for workforce management applications." },
+        { "id": "ase-2", "text": "Designed and implemented microservice-based backend modules supporting employee allocation, staffing, and project management workflows." },
+        { "id": "ase-3", "text": "Integrated SuccessFactors OData APIs to synchronize employee, allocation, and project data across enterprise systems." },
+        { "id": "ase-4", "text": "Developed batch-processing solutions to handle large employee datasets efficiently and improve processing throughput." },
+        { "id": "ase-5", "text": "Implemented Feign Client-based integrations for seamless communication with external and internal services." },
+        { "id": "ase-6", "text": "Optimized PostgreSQL and MySQL queries, improving API response times and reducing database load." },
+        { "id": "ase-7", "text": "Implemented caching mechanisms to improve application performance and reduce repetitive database operations." },
+        { "id": "ase-8", "text": "Developed AWS S3 integration for secure document upload, storage, and retrieval functionality." },
+        { "id": "ase-9", "text": "Built scheduler-based services for automated synchronization of employee and allocation data." },
+        { "id": "ase-10", "text": "Participated in code reviews, production issue resolution, release deployments, and Agile sprint activities." }
+      ]
+    },
+    {
+      "id": "intern",
+      "company": "Altimetrik India Pvt Ltd",
+      "title": "Software Engineer Intern",
+      "start": "Oct 2023",
+      "end": "Jun 2024",
+      "location": "Bangalore",
+      "bullets": [
+        { "id": "int-1", "text": "Assisted in backend application development using Java and Spring Boot." },
+        { "id": "int-2", "text": "Developed JPA/Hibernate-based persistence layers and repository implementations." },
+        { "id": "int-3", "text": "Wrote SQL queries and optimized database operations using PostgreSQL." },
+        { "id": "int-4", "text": "Supported API integrations and backend feature development." },
+        { "id": "int-5", "text": "Participated in debugging, testing, code reviews, and production support activities." }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "dex",
+      "name": "DEX Workbench",
+      "technologies": "Java, Spring Boot, PostgreSQL, Feign Client, SuccessFactors OData API, AWS S3",
+      "bullets": [
+        { "id": "dex-1", "text": "Developed backend services for workforce allocation, staffing management, employee search, and project assignment workflows." },
+        { "id": "dex-2", "text": "Integrated SuccessFactors OData APIs to fetch and synchronize employee allocation and staffing information." },
+        { "id": "dex-3", "text": "Designed caching mechanisms to improve API response times and reduce database access overhead." },
+        { "id": "dex-4", "text": "Implemented dynamic filtering and allocation-processing logic for workforce planning use cases." },
+        { "id": "dex-5", "text": "Optimized PostgreSQL queries and repository-layer operations for large employee datasets." },
+        { "id": "dex-6", "text": "Developed AWS S3 integration for document upload, storage, and retrieval operations." },
+        { "id": "dex-7", "text": "Improved application reliability through enhanced exception handling, validation, and logging mechanisms." }
+      ]
+    },
+    {
+      "id": "resume-sync",
+      "name": "Resume Synchronization Service",
+      "technologies": "Java, Spring Boot, Microsoft Graph API, SharePoint",
+      "bullets": [
+        { "id": "rs-1", "text": "Developed scheduler-based service to automatically fetch resumes from SharePoint repositories." },
+        { "id": "rs-2", "text": "Integrated Microsoft Graph API for secure document retrieval and processing." },
+        { "id": "rs-3", "text": "Implemented retry mechanisms, exception handling, and detailed logging for reliable synchronization." },
+        { "id": "rs-4", "text": "Automated resume ingestion workflows, reducing manual intervention and improving operational efficiency." }
+      ]
+    }
+  ],
+  "education": [
+    { "degree": "Bachelor of Technology (Computer Science Engineering)", "institute": "Dr. A.P.J Abdul Kalam Technical University, Uttar Pradesh", "year": "2022" }
+  ],
+  "achievements": [
+    "Delivered multiple production-ready backend APIs using Java and Spring Boot.",
+    "Successfully integrated SuccessFactors OData APIs and Microsoft Graph API into enterprise applications.",
+    "Improved backend performance through query optimization and caching strategies.",
+    "Contributed to workforce allocation and staffing management solutions used across enterprise teams."
+  ]
+}

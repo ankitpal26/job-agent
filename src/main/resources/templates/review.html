@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Review drafts</title>
+    <style>
+        :root { --bg:#f6f7f9; --card:#fff; --ink:#1f2328; --muted:#636c76; --line:#d8dee4; --ok:#1a7f37; --no:#cf222e; --accent:#3b5b8c; }
+        @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --card:#161b22; --ink:#e6edf3; --muted:#8d96a0; --line:#30363d; --accent:#7aa2e3; } }
+        body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui, sans-serif; }
+        main { max-width: 860px; margin: 0 auto; padding: 24px 16px 60px; }
+        header { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+        h1 { font-size: 22px; margin: 0; }
+        .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
+        .tag { font-size:12px; padding:2px 8px; border-radius:99px; border:1px solid var(--line); color:var(--muted); margin-right:6px; }
+        .tag.fu { border-color: var(--accent); color: var(--accent); }
+        .meta { color:var(--muted); font-size:13px; margin:4px 0 10px; }
+        pre { white-space: pre-wrap; background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:12px; font: 13.5px/1.5 ui-monospace, monospace; }
+        .actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+        button, .btn { font:inherit; padding:7px 14px; border-radius:8px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; text-decoration:none; }
+        .approve { background:var(--ok); color:#fff; border-color:var(--ok); }
+        .reject { color:var(--no); }
+        form { display:inline; }
+        .empty { color: var(--muted); text-align:center; padding: 40px 0; }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <h1>Waiting for your approval (<span th:text="${items.size()}">0</span>)</h1>
+        <form th:if="${!items.isEmpty()}" method="post" action="/review/approve-all"
+              onsubmit="return confirm('Approve every draft on this page?')">
+            <button class="approve">Approve all</button>
+        </form>
+    </header>
+    <p class="meta"><span th:text="${approvedCount}">0</span> approved and queued — the sender goes out every 30 minutes on weekdays, 10:00–18:00.
+        To change wording, edit the draft in Gmail before approving; the edited version is what gets sent.</p>
+
+    <div class="empty" th:if="${items.isEmpty()}">Nothing to review. 🎉</div>
+
+    <div class="card" th:each="j : ${items}">
+        <div>
+            <span class="tag fu" th:if="${j.status.name() == 'FOLLOWUP_PENDING_REVIEW'}"
+                  th:text="'Follow-up #' + ${j.followUpCount + 1}">Follow-up</span>
+            <span class="tag" th:text="'Match ' + ${j.matchScore}">Match</span>
+            <span class="tag" th:text="${j.workType}">REMOTE</span>
+        </div>
+        <h3 style="margin:8px 0 0" th:text="${j.role} + ' — ' + ${j.company}">Role — Company</h3>
+        <div class="meta">
+            To <b th:text="${j.hrEmail}">hr@x.com</b> · <span th:text="${j.location}">Bangalore</span> ·
+            <span th:text="${j.matchReason}">reason</span>
+        </div>
+        <div><b>Subject:</b> <span th:text="${j.emailSubject}">Subject</span></div>
+        <pre th:text="${j.status.name() == 'FOLLOWUP_PENDING_REVIEW' ? j.followUpBody : j.emailBody}">Body</pre>
+        <div class="actions">
+            <form th:action="@{/review/{id}/approve(id=${j.id})}" method="post"><button class="approve">Approve</button></form>
+            <form th:action="@{/review/{id}/reject(id=${j.id})}" method="post"><button class="reject">Reject</button></form>
+            <a class="btn" th:if="${j.resumePath != null and j.status.name() == 'PENDING_REVIEW'}"
+               th:href="@{/review/{id}/resume.pdf(id=${j.id})}" target="_blank">Tailored resume (PDF)</a>
+            <a class="btn" th:if="${j.jobUrl != null}" th:href="${j.jobUrl}" target="_blank">Job listing</a>
+            <a class="btn" href="https://mail.google.com/mail/u/0/#drafts" target="_blank">Edit in Gmail</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>
